@@ -82,8 +82,18 @@ export const HeroLayer = forwardRef<HeroIntroHandle>(
 
     return (
       <div ref={rootRef} className="absolute inset-x-0 top-0 h-1481">
-        {/* Copper panel (Figma "Rectangle 32"), widened to the viewport on ultra-wide screens */}
-        <div className="absolute left-1/2 -top-13 h-1481 w-[max(calc(var(--spacing)*1933),100vw)] -translate-x-1/2 r-60 hw-panel-gradient" />
+        {/* Copper panel (Figma "Rectangle 32"), widened to the viewport on
+            ultra-wide screens and raised into the top letterbox on tall ones */}
+        <div
+          className="absolute left-1/2 w-[max(calc(var(--spacing)*1933),100vw)] -translate-x-1/2 r-60 hw-panel-gradient"
+          style={{
+            // Past the gutter, the rounded top corners also move off-screen
+            // (up to their 60px radius) so no white shows behind them.
+            top: 'calc(var(--spacing) * -13 - var(--hw-gutter-y) - min(var(--hw-gutter-y), var(--spacing) * 60))',
+            height:
+              'calc(var(--spacing) * 1481 + var(--hw-gutter-y) + min(var(--hw-gutter-y), var(--spacing) * 60))',
+          }}
+        />
 
         {/* HH monogram cut-out (Figma "logo" / "Group 19") */}
         <img

@@ -21,6 +21,18 @@
   );
 }
 
+/* Phones and tablets: no visible scrollbar (and no reserved gutter), as on
+ * native mobile browsers. Scrolling itself is unaffected. */
+@media (max-width: 1023.98px), (pointer: coarse) {
+  :root {
+    scrollbar-gutter: auto;
+    scrollbar-width: none;
+  }
+  :root::-webkit-scrollbar {
+    display: none;
+  }
+}
+
 @custom-variant compact {
   @media (max-width: 1023.98px), (orientation: portrait) {
     @slot;
@@ -123,6 +135,11 @@
  * ------------------------------------------------------------------ */
 @utility hw {
   --spacing: min(calc(100vw / 1919), calc(100svh / 994));
+  /* Letterbox left on each side of the centred artboard when the viewport
+   * is wider (x) or taller (y) than 1919 x 994. Edge-anchored layers grow
+   * into it so no blank band shows. */
+  --hw-gutter-x: max(0px, (100vw - var(--spacing) * 1919) / 2);
+  --hw-gutter-y: max(0px, (100svh - var(--spacing) * 994) / 2);
   overflow-x: clip;
 }
 

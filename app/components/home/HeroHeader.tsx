@@ -70,7 +70,7 @@ export function HeroHeader() {
         />
       </Link>
 
-      <nav aria-label="Account" className="mr-214 flex gap-10 justify-self-end">
+      <nav aria-label="Account" className="mr-135 flex gap-10 justify-self-end">
         <Link
           to="/account"
           aria-label="Wishlist"

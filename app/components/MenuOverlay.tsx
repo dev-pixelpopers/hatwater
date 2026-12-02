@@ -340,7 +340,7 @@ function MenuItemLabel({
       <span className="w-[2.2em] font-grotesk text-[clamp(12px,0.95vw,17px)] font-medium tracking-[0.08em] text-hw-sand transition-colors duration-500 group-hover:text-hw-bone">
         {String(index + 1).padStart(2, '0')}
       </span>
-      <span className="relative font-display text-[clamp(48px,7.4vw,136px)] capitalize leading-[0.98] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-[0.18em]">
+      <span className="relative font-display text-[clamp(40px,min(6vw,11svh),136px)] capitalize leading-[0.98] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-[0.18em]">
         {label}
         {children}
         <span

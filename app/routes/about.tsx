@@ -76,7 +76,7 @@ export default function About() {
       <section
         ref={heroRef}
         aria-label="Hatwater House"
-        className="relative isolate flex h-[calc(100svh-var(--header-h))] min-h-[560px] items-end overflow-hidden bg-hw-espresso p-0 text-hw-bone"
+        className="relative isolate flex h-[calc(100svh-var(--header-h))] min-h-[400px] items-end overflow-hidden bg-hw-espresso p-0 text-hw-bone"
       >
         <div data-hero="media" className="absolute inset-0 -z-10">
           <img

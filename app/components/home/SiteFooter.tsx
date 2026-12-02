@@ -19,13 +19,21 @@ export function SiteFooter() {
       data-anim="footer"
       className="absolute inset-x-0 top-199 z-10 h-795 font-grotesk text-white"
     >
-      <div className="absolute left-1/2 top-0 h-878 w-screen -translate-x-1/2 opacity-88 hw-footer-gradient" />
-      <div className="absolute -left-6 top-0 h-919 w-1919 overflow-hidden mix-blend-multiply">
+      {/* Both backdrop layers span the viewport and run into the bottom
+          letterbox, so no blank band shows beside or below the artboard. */}
+      <div
+        className="absolute left-1/2 top-0 w-screen -translate-x-1/2 opacity-88 hw-footer-gradient"
+        style={{height: 'calc(var(--spacing) * 878 + var(--hw-gutter-y))'}}
+      />
+      <div
+        className="absolute left-1/2 top-0 w-screen -translate-x-1/2 overflow-hidden mix-blend-multiply"
+        style={{height: 'calc(var(--spacing) * 919 + var(--hw-gutter-y))'}}
+      >
         <img
           src="/assets/footer-hat.png"
           alt=""
           loading="lazy"
-          className="absolute left-0 top-[-17.16%] h-[173.81%] w-full"
+          className="absolute -top-158 left-0 h-1597 w-full"
         />
       </div>
 

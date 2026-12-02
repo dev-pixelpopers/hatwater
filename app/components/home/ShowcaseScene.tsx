@@ -45,7 +45,7 @@ export const SHOWCASE_UNITS =
 
 /** Clip states in percentages of each frame (Figma frame widths/heights). */
 const HAT_CLIP = {chair: inset(0, 98.28), card: inset(0, 67.95)};
-const CHAIR_CLIP = {hidden: inset(0, 94.91)};
+const CHAIR_CLIP = {hidden: inset(0, 100)};
 const ABOUT_CLIP = {hidden: inset(0, 0, 90.54)};
 const TITLE_CLIP = {hidden: inset(0, 0, 85.34)};
 /**

@@ -71,7 +71,7 @@ export function Header({cart, className = ''}: HeaderProps) {
 
         <nav
           aria-label="Account"
-          className="mr-[clamp(20px,11.15vw,214px)] flex items-center gap-[clamp(6px,0.52vw,10px)] justify-self-end"
+          className="mr-[clamp(20px,7.03vw,135px)] flex items-center gap-[clamp(6px,0.52vw,10px)] justify-self-end"
         >
           <Link to="/account" aria-label="Wishlist" className={ICON_BUTTON}>
             <IconRing />

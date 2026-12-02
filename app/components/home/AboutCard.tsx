@@ -15,16 +15,26 @@ export function AboutCard() {
     <>
       <div className="absolute left-65 top-1097 z-10 h-784 w-1791 r-30 bg-white" />
 
-      {/* Chair, wiped in from the left edge (Figma "Frame 7", 33 -> 648 wide) */}
+      {/* Chair, wiped in from the left edge (Figma "Frame 7", 33 -> 648 wide).
+          Both frames grow left by the letterbox gutter so the chair runs to
+          the viewport edge; the image keeps its Figma position. */}
       <div
         data-anim="chair-clip"
-        className="absolute -left-33 top-1275 z-10 h-827 w-648 overflow-hidden"
+        className="absolute top-1275 z-10 h-827 overflow-hidden"
+        style={{
+          left: 'calc(var(--spacing) * -33 - var(--hw-gutter-x))',
+          width: 'calc(var(--spacing) * 648 + var(--hw-gutter-x))',
+        }}
       >
-        <div className="absolute left-33 top-61 h-766 w-496 -scale-x-100 overflow-hidden">
+        <div
+          className="absolute left-33 top-61 h-766 overflow-hidden"
+          style={{width: 'calc(var(--spacing) * 496 + var(--hw-gutter-x))'}}
+        >
           <img
             src="/assets/chair.png"
             alt="Walnut lounge chair"
-            className="absolute left-[-104.19%] top-[-13.98%] h-[117.64%] w-[326.58%]"
+            className="absolute -top-107 h-901 w-1620 -scale-x-100"
+            style={{left: 'calc(var(--spacing) * -607 + var(--hw-gutter-x))'}}
             loading="lazy"
           />
         </div>

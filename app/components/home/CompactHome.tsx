@@ -46,12 +46,6 @@ export function CompactHome({
         aria-labelledby="compact-hero-heading"
         className="relative isolate overflow-hidden hw-panel-gradient text-hw-mist"
       >
-        <img
-          src="/assets/hh-monogram.svg"
-          alt=""
-          aria-hidden
-          className="pointer-events-none absolute bottom-[4%] left-1/2 -z-10 w-[min(118vw,760px)] max-w-none -translate-x-[38%] rounded-none"
-        />
         <div
           className={`${CONTAINER} flex flex-col items-start gap-[clamp(14px,3vw,22px)] pt-[clamp(36px,8vw,72px)]`}
         >
@@ -69,11 +63,21 @@ export function CompactHome({
           </p>
           <ArrowPill to={APPOINTMENT_URL} label="Commission a Hat" />
         </div>
-        <img
-          src="/assets/woman.png"
-          alt="Model wearing a cream Hatwater House hat"
-          className="mt-[clamp(8px,3vw,24px)] block h-[clamp(380px,110vw,760px)] w-full rounded-none object-cover object-[50%_0%]"
-        />
+        {/* The monogram sits behind the model inside the photo's own box, so
+            it never reaches up into the copy and CTA above. */}
+        <div className="relative isolate mt-[clamp(8px,3vw,24px)]">
+          <img
+            src="/assets/hh-monogram.svg"
+            alt=""
+            aria-hidden
+            className="pointer-events-none absolute bottom-[4%] left-1/2 -z-10 w-[min(96vw,700px)] max-w-none -translate-x-[38%] rounded-none"
+          />
+          <img
+            src="/assets/woman.png"
+            alt="Model wearing a cream Hatwater House hat"
+            className="block h-[clamp(380px,110vw,760px)] w-full rounded-none object-cover object-[50%_0%]"
+          />
+        </div>
       </section>
 
       {/* Brand introduction */}

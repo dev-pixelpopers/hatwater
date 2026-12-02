@@ -110,9 +110,9 @@ export default function Contact() {
         className="scroll-mt-6 border-t border-hw-espresso/10 bg-hw-linen/60 py-[clamp(56px,7vw,140px)]"
       >
         <div
-          className={`${CONTAINER} grid gap-[clamp(48px,6vw,120px)] lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.4fr)]`}
+          className={`${CONTAINER} grid gap-[clamp(48px,6vw,120px)] min-[1025px]:grid-cols-[minmax(0,0.8fr)_minmax(0,1.4fr)]`}
         >
-          <div className="flex flex-col gap-[clamp(32px,3vw,56px)]">
+          <div className="flex flex-col gap-[clamp(32px,3vw,56px)] min-[1025px]:sticky min-[1025px]:top-[clamp(24px,3vw,56px)] min-[1025px]:self-start">
             <div
               id="visit"
               data-reveal
