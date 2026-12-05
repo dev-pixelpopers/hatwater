@@ -1,20 +1,20 @@
-import {Suspense, useEffect, useLayoutEffect, useRef, useState} from 'react';
-import {Await, Link, useLocation} from 'react-router';
-import type {CartApiQueryFragment} from 'storefrontapi.generated';
-import {useAside} from '~/components/Aside';
-import {APPOINTMENT_URL, NAV_LINKS} from '~/components/site/links';
-import {gsap, prefersReducedMotion, useGsapContext} from '~/lib/gsap';
+import { Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { Await, Link, useLocation } from 'react-router';
+import type { CartApiQueryFragment } from 'storefrontapi.generated';
+import { useAside } from '~/components/Aside';
+import { APPOINTMENT_URL, NAV_LINKS } from '~/components/site/links';
+import { gsap, prefersReducedMotion, useGsapContext } from '~/lib/gsap';
 
 export const MENU_OVERLAY_ID = 'hw-menu';
 
 const FOCUSABLE = 'a[href], button:not([disabled])';
 
-type Box = {left: number; top: number; width: number; height: number};
-type MenuAnchor = {toggle: Box; fontSize: string; logo: Box | null};
+type Box = { left: number; top: number; width: number; height: number };
+type MenuAnchor = { toggle: Box; fontSize: string; logo: Box | null };
 
 const box = (element: Element): Box => {
-  const {left, top, width, height} = element.getBoundingClientRect();
-  return {left, top, width, height};
+  const { left, top, width, height } = element.getBoundingClientRect();
+  return { left, top, width, height };
 };
 
 /**
@@ -51,7 +51,7 @@ export function MenuOverlay({
 }: {
   cart: Promise<CartApiQueryFragment | null>;
 }) {
-  const {type, open, close} = useAside();
+  const { type, open, close } = useAside();
   const expanded = type === 'mobile';
   const rootRef = useRef<HTMLDivElement>(null);
   const timelineRef = useRef<gsap.core.Timeline | null>(null);
@@ -73,35 +73,35 @@ export function MenuOverlay({
     const root = rootRef.current;
     if (!root) return;
 
-    gsap.set(root, {autoAlpha: 0});
+    gsap.set(root, { autoAlpha: 0 });
     const tl = gsap
-      .timeline({paused: true})
-      .set(root, {autoAlpha: 1})
+      .timeline({ paused: true })
+      .set(root, { autoAlpha: 1 })
       // Copper panel wipes down from the header.
       .fromTo(
         '[data-menu="panel"]',
-        {clipPath: 'inset(0% 0% 100% 0%)'},
-        {clipPath: 'inset(0% 0% 0% 0%)', duration: 0.9, ease: 'expo.inOut'},
+        { clipPath: 'inset(0% 0% 100% 0%)' },
+        { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.9, ease: 'expo.inOut' },
       )
       // The header-row bar fades in place (no movement), so Close is
       // immediately where Menu was.
       .fromTo(
         '[data-menu="bar"]',
-        {autoAlpha: 0},
-        {autoAlpha: 1, duration: 0.3, ease: 'power1.out'},
+        { autoAlpha: 0 },
+        { autoAlpha: 1, duration: 0.3, ease: 'power1.out' },
         0,
       )
       // Each link rises out of its own mask.
       .fromTo(
         '[data-menu="link"]',
-        {yPercent: 110},
-        {yPercent: 0, duration: 0.9, stagger: 0.07, ease: 'expo.out'},
+        { yPercent: 110 },
+        { yPercent: 0, duration: 0.9, stagger: 0.07, ease: 'expo.out' },
         0.4,
       )
       .fromTo(
         '[data-menu="fade"]',
-        {autoAlpha: 0, y: 16},
-        {autoAlpha: 1, y: 0, duration: 0.6, stagger: 0.06, ease: 'power2.out'},
+        { autoAlpha: 0, y: 16 },
+        { autoAlpha: 1, y: 0, duration: 0.6, stagger: 0.06, ease: 'power2.out' },
         0.55,
       );
 
@@ -188,7 +188,7 @@ export function MenuOverlay({
       <div
         data-menu="panel"
         className="absolute inset-0 hw-panel-gradient"
-        style={{clipPath: 'inset(0% 0% 100% 0%)'}}
+        style={{ clipPath: 'inset(0% 0% 100% 0%)' }}
       />
 
       <div className="relative flex h-full flex-col text-hw-bone">
@@ -209,11 +209,11 @@ export function MenuOverlay({
             style={
               anchor
                 ? {
-                    left: anchor.toggle.left,
-                    top: anchor.toggle.top,
-                    fontSize: anchor.fontSize,
-                    lineHeight: `${anchor.toggle.height}px`,
-                  }
+                  left: anchor.toggle.left,
+                  top: anchor.toggle.top,
+                  fontSize: anchor.fontSize,
+                  lineHeight: `${anchor.toggle.height}px`,
+                }
                 : undefined
             }
           >
@@ -235,12 +235,12 @@ export function MenuOverlay({
             style={
               anchor?.logo
                 ? {
-                    left: anchor.logo.left,
-                    top: anchor.logo.top,
-                    width: anchor.logo.width,
-                    height: anchor.logo.height,
-                    translate: 'none',
-                  }
+                  left: anchor.logo.left,
+                  top: anchor.logo.top,
+                  width: anchor.logo.width,
+                  height: anchor.logo.height,
+                  translate: 'none',
+                }
                 : undefined
             }
           >
@@ -256,7 +256,7 @@ export function MenuOverlay({
 
         <div className="flex min-h-0 flex-1 flex-col px-[clamp(20px,7vw,135px)] pb-[clamp(20px,3vw,48px)]">
           <div className="flex flex-1 flex-col justify-center gap-10 md:flex-row md:items-center md:justify-between">
-            <nav aria-label="Main">
+            <nav aria-label="Main" className='md:w-full'>
               <ul className="group/nav m-0 flex list-none flex-col p-0">
                 {NAV_LINKS.map((link, index) => (
                   <li key={link.to} className="overflow-hidden">
@@ -343,10 +343,6 @@ function MenuItemLabel({
       <span className="relative font-display text-[clamp(40px,min(6vw,11svh),136px)] capitalize leading-[0.98] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-[0.18em]">
         {label}
         {children}
-        <span
-          aria-hidden
-          className="absolute -bottom-[0.02em] left-0 h-[2px] w-full origin-left scale-x-0 bg-hw-sand transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-x-100"
-        />
       </span>
     </>
   );

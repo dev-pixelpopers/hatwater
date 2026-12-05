@@ -1,6 +1,7 @@
 import {Link} from 'react-router';
 import {Image, Money} from '@shopify/hydrogen';
 import {APPOINTMENT_URL} from '~/components/site/links';
+import {WishlistButton} from '~/components/WishlistButton';
 import {productDescriptor, type ShopProduct} from './shopData';
 
 type CardImage = NonNullable<ShopProduct['featuredImage']>;
@@ -141,7 +142,7 @@ export function ProductCard({
           </p>
         )}
 
-        <div className="mt-auto pt-1">
+        <div className="mt-auto flex gap-2 pt-1 [&>a]:min-w-0 [&>a]:flex-1">
           {product.isFallback ? (
             <Link
               to={APPOINTMENT_URL}
@@ -159,6 +160,7 @@ export function ProductCard({
               Discover the Hat
             </Link>
           )}
+          <WishlistButton handle={product.handle} title={product.title} />
         </div>
       </div>
     </article>

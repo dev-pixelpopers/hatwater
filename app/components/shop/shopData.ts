@@ -210,3 +210,72 @@ export const FALLBACK_PRODUCTS: ShopProduct[] = [
     '2026-10-22T18:41:07Z',
   ),
 ];
+
+/** Everything a ProductCard needs; shared by the shop and wishlist queries. */
+export const SHOP_PRODUCT_FRAGMENT = `#graphql
+  fragment ShopImage on Image {
+    id
+    url
+    altText
+    width
+    height
+  }
+  fragment ShopProduct on Product {
+    id
+    handle
+    title
+    productType
+    description
+    createdAt
+    featuredImage {
+      ...ShopImage
+    }
+    images(first: 2) {
+      nodes {
+        ...ShopImage
+      }
+    }
+    priceRange {
+      minVariantPrice {
+        amount
+        currencyCode
+      }
+      maxVariantPrice {
+        amount
+        currencyCode
+      }
+    }
+    collections(first: 4) {
+      nodes {
+        handle
+        title
+      }
+    }
+    options(first: 3) {
+      name
+      optionValues {
+        name
+      }
+    }
+    selectedOrFirstAvailableVariant {
+      id
+      title
+      availableForSale
+      price {
+        amount
+        currencyCode
+      }
+      image {
+        ...ShopImage
+      }
+      selectedOptions {
+        name
+        value
+      }
+      product {
+        handle
+        title
+      }
+    }
+  }
+` as const;

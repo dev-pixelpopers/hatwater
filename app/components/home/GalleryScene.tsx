@@ -134,7 +134,14 @@ function Tile({ tile, feature = false }: { tile: GalleryTile; feature?: boolean 
       {/* The tile enters tilted into a diamond while its photo stays upright. */}
       <div data-anim="tilt" className="absolute inset-0 overflow-hidden r-20.25">
         <div data-anim="untilt" className="absolute inset-0">
-          <div data-anim="swap" className="absolute inset-0">
+          <div
+            data-anim="swap"
+            // Incoming photo is parked SWAP_DISTANCE above: shift by that much
+            // of the tile's own height, from Figma units (no measuring, so it
+            // holds even if this layout was hidden when the scene set up).
+            data-shift={(SWAP_DISTANCE / tile.height) * 100}
+            className="absolute inset-0"
+          >
             <TilePicture image={tile.image} alt="Hatwater House customer hat" />
             <TilePicture image={tile.incoming} alt="" />
           </div>
@@ -194,11 +201,7 @@ export function GalleryScene() {
     // stories rise inside it, so they stay hidden until then.
     gsap.set(feature, { overflow: 'visible' });
     gsap.utils.toArray<HTMLElement>('[data-anim="swap"]').forEach((swap) => {
-      const tileHeight = swap.parentElement?.offsetHeight || 1;
-      const artboardHeight = artboardRef.current?.offsetHeight || 1;
-      // Distance in the tile's own units so it stays correct when resized.
-      const distance = (SWAP_DISTANCE / 994) * artboardHeight;
-      gsap.set(swap, { yPercent: (distance / tileHeight) * 100 });
+      gsap.set(swap, { yPercent: Number(swap.dataset.shift) });
     });
     gsap.set('[data-anim="stories"]', { yPercent: 104, autoAlpha: 0 });
     gsap.set(heading, { autoAlpha: 0, yPercent: 20 });

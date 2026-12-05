@@ -83,6 +83,9 @@ type Pages = {
   "/robots.txt": {
     params: {};
   };
+  "/wishlist": {
+    params: {};
+  };
   "/account": {
     params: {};
   };
@@ -144,7 +147,7 @@ type Pages = {
 type RouteFiles = {
   "root.tsx": {
     id: "root";
-    page: "/" | "/blogs/:blogHandle/:articleHandle" | "/sitemap/:type/:page.xml" | "/blogs/:blogHandle" | "/collections/:handle" | "/account/authorize" | "/collections" | "/policies/:handle" | "/products/:handle" | "/account/logout" | "/collections/all" | "/policies" | "/account/login" | "/discount/:code" | "/pages/:handle" | "/sitemap.xml" | "/blogs" | "/robots.txt" | "/account" | "/account/orders" | "/account/orders/:id" | "/account/addresses" | "/account/profile" | "/account/*" | "/contact" | "/search" | "/about" | "/cart" | "/cart/:lines" | "/shop" | "/*" | "/graphiql" | "/subrequest-profiler" | "/.well-known/appspecific/com.chrome.devtools.json";
+    page: "/" | "/blogs/:blogHandle/:articleHandle" | "/sitemap/:type/:page.xml" | "/blogs/:blogHandle" | "/collections/:handle" | "/account/authorize" | "/collections" | "/policies/:handle" | "/products/:handle" | "/account/logout" | "/collections/all" | "/policies" | "/account/login" | "/discount/:code" | "/pages/:handle" | "/sitemap.xml" | "/blogs" | "/robots.txt" | "/wishlist" | "/account" | "/account/orders" | "/account/orders/:id" | "/account/addresses" | "/account/profile" | "/account/*" | "/contact" | "/search" | "/about" | "/cart" | "/cart/:lines" | "/shop" | "/*" | "/graphiql" | "/subrequest-profiler" | "/.well-known/appspecific/com.chrome.devtools.json";
   };
   "routes/blogs.$blogHandle.$articleHandle.tsx": {
     id: "routes/blogs.$blogHandle.$articleHandle";
@@ -213,6 +216,10 @@ type RouteFiles = {
   "routes/[robots.txt].tsx": {
     id: "routes/[robots.txt]";
     page: "/robots.txt";
+  };
+  "routes/wishlist.tsx": {
+    id: "routes/wishlist";
+    page: "/wishlist";
   };
   "routes/account.tsx": {
     id: "routes/account";
@@ -315,6 +322,7 @@ type RouteModules = {
   "routes/[sitemap.xml]": typeof import("./app/routes/[sitemap.xml].tsx");
   "routes/blogs._index": typeof import("./app/routes/blogs._index.tsx");
   "routes/[robots.txt]": typeof import("./app/routes/[robots.txt].tsx");
+  "routes/wishlist": typeof import("./app/routes/wishlist.tsx");
   "routes/account": typeof import("./app/routes/account.tsx");
   "routes/account.orders._index": typeof import("./app/routes/account.orders._index.tsx");
   "routes/account.orders.$id": typeof import("./app/routes/account.orders.$id.tsx");

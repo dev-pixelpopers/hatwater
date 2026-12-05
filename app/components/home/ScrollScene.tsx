@@ -1,4 +1,4 @@
-import type {ReactNode, RefObject} from 'react';
+import type { ReactNode, RefObject } from 'react';
 
 /** Figma pixels -> CSS length inside the `.hw` artboard scope. */
 export const du = (value: number) => `calc(var(--spacing) * ${value})`;
@@ -15,6 +15,8 @@ type ScrollSceneProps = {
   stageClassName?: string;
   label?: string;
   children: ReactNode;
+  customClassName?: string;
+  customAlignment?: string;
 };
 
 /**
@@ -29,18 +31,20 @@ export function ScrollScene({
   stageClassName = '',
   label,
   children,
+  customClassName = 'w-1919',
+  customAlignment = "items-center"
 }: ScrollSceneProps) {
   return (
     <section
       ref={wrapperRef}
       aria-label={label}
       className="relative p-0"
-      style={{height: `${units * SCROLL_PER_UNIT + 100}svh`}}
+      style={{ height: `${units * SCROLL_PER_UNIT + 100}svh` }}
     >
       <div
-        className={`sticky top-0 flex h-svh w-full items-center justify-center overflow-hidden ${stageClassName}`}
+        className={`sticky top-0 flex h-svh w-full ${customAlignment} justify-center overflow-hidden ${stageClassName}`}
       >
-        <div ref={artboardRef} className="relative h-994 w-1919 shrink-0">
+        <div ref={artboardRef} className={`relative h-994 ${customClassName} shrink-0`}>
           {children}
         </div>
       </div>

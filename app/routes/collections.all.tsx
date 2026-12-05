@@ -4,6 +4,7 @@ import type {Route} from './+types/collections.all';
 import {ProductCard} from '~/components/shop/ProductCard';
 import {
   FALLBACK_PRODUCTS,
+  SHOP_PRODUCT_FRAGMENT,
   SORT_OPTIONS,
   buildCategories,
   sortProducts,
@@ -376,71 +377,6 @@ function SortSelect({
 }
 
 const SHOP_PRODUCTS_QUERY = `#graphql
-  fragment ShopImage on Image {
-    id
-    url
-    altText
-    width
-    height
-  }
-  fragment ShopProduct on Product {
-    id
-    handle
-    title
-    productType
-    description
-    createdAt
-    featuredImage {
-      ...ShopImage
-    }
-    images(first: 2) {
-      nodes {
-        ...ShopImage
-      }
-    }
-    priceRange {
-      minVariantPrice {
-        amount
-        currencyCode
-      }
-      maxVariantPrice {
-        amount
-        currencyCode
-      }
-    }
-    collections(first: 4) {
-      nodes {
-        handle
-        title
-      }
-    }
-    options(first: 3) {
-      name
-      optionValues {
-        name
-      }
-    }
-    selectedOrFirstAvailableVariant {
-      id
-      title
-      availableForSale
-      price {
-        amount
-        currencyCode
-      }
-      image {
-        ...ShopImage
-      }
-      selectedOptions {
-        name
-        value
-      }
-      product {
-        handle
-        title
-      }
-    }
-  }
   query ShopProducts(
     $country: CountryCode
     $language: LanguageCode
@@ -452,4 +388,5 @@ const SHOP_PRODUCTS_QUERY = `#graphql
       }
     }
   }
+  ${SHOP_PRODUCT_FRAGMENT}
 ` as const;

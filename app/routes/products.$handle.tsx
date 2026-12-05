@@ -15,6 +15,7 @@ import {ProductPrice} from '~/components/ProductPrice';
 import {ProductForm} from '~/components/ProductForm';
 import {APPOINTMENT_URL} from '~/components/site/links';
 import {CONTAINER, Eyebrow} from '~/components/site/ui';
+import {WishlistButton} from '~/components/WishlistButton';
 import {redirectIfHandleIsLocalized} from '~/lib/redirect';
 
 export const meta: Route.MetaFunction = ({data}) => {
@@ -190,6 +191,13 @@ export default function Product() {
             productOptions={productOptions}
             selectedVariant={selectedVariant}
           />
+          <div className="-mt-[clamp(12px,1vw,20px)]">
+            <WishlistButton
+              handle={product.handle}
+              title={product.title}
+              variant="inline"
+            />
+          </div>
 
           <p className="m-0 text-[14px] leading-[1.6] text-hw-taupe">
             Unsure of your size or looking for something entirely your own?{' '}

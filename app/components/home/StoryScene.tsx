@@ -1,4 +1,4 @@
-import {useEffect, useRef} from 'react';
+import { useEffect, useRef } from 'react';
 import {
   addClip,
   createScrubTimeline,
@@ -7,13 +7,13 @@ import {
   ofSize,
   useGsapContext,
 } from '~/lib/gsap';
-import {ScrollScene} from './ScrollScene';
+import { ScrollScene } from './ScrollScene';
 
 /** Height of the monogram + skyline group in Figma pixels. */
 const GROUP_HEIGHT = 1300;
 const SKYLINE_HEIGHT = 889;
-const PORTRAIT = {width: 598, height: 691};
-const WORKSHOP = {width: 406, height: 660};
+const PORTRAIT = { width: 598, height: 691 };
+const WORKSHOP = { width: 406, height: 660 };
 const COPY_HEIGHT = 350;
 const END_HOLD = 0.3;
 /** Only the centre stem (x 537-616) of the monogram frame is visible. */
@@ -38,10 +38,10 @@ export function StoryScene() {
     if (!video) return;
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) video.play().catch(() => {});
+        if (entry.isIntersecting) video.play().catch(() => { });
         else video.pause();
       },
-      {threshold: 0.15},
+      { threshold: 0.15 },
     );
     observer.observe(video);
     return () => observer.disconnect();
@@ -58,7 +58,7 @@ export function StoryScene() {
     const copy = '[data-anim="story-copy"]';
 
     // Variant16: only the monogram's centre stem is visible.
-    gsap.set(group, {yPercent: ofSize(994, GROUP_HEIGHT)});
+    gsap.set(group, { yPercent: ofSize(994, GROUP_HEIGHT) });
     gsap.set('[data-anim="story-monogram"]', {
       clipPath: MONOGRAM_STEM,
     });
@@ -66,7 +66,7 @@ export function StoryScene() {
       scaleY: 0.034,
       transformOrigin: '50% 0%',
     });
-    gsap.set(skyline, {yPercent: ofSize(530.5, SKYLINE_HEIGHT), scale: 0.409});
+    gsap.set(skyline, { yPercent: ofSize(530.5, SKYLINE_HEIGHT), scale: 0.409 });
     gsap.set(portrait, {
       xPercent: ofSize(311, PORTRAIT.width),
       yPercent: ofSize(1088, PORTRAIT.height),
@@ -84,26 +84,26 @@ export function StoryScene() {
 
     // 16 -> 17: stem opens into the full gradient monogram.
     addClip(tl, '[data-anim="story-monogram"]', MONOGRAM_STEM, inset(), 0);
-    tl.to('[data-anim="story-fade"]', {scaleY: 1}, 0);
+    tl.to('[data-anim="story-fade"]', { scaleY: 1 }, 0);
 
     // 17 -> 18: skyline rises and widens to full bleed.
-    tl.to(skyline, {yPercent: ofSize(220, SKYLINE_HEIGHT), scale: 1}, 1);
+    tl.to(skyline, { yPercent: ofSize(220, SKYLINE_HEIGHT), scale: 1 }, 1);
 
     // 18 -> 19: monogram scrolls away, founder portrait arrives centre stage.
-    tl.to(group, {yPercent: ofSize(170, GROUP_HEIGHT)}, 2)
-      .to(skyline, {yPercent: ofSize(130, SKYLINE_HEIGHT)}, 2)
-      .to(portrait, {yPercent: ofSize(280, PORTRAIT.height)}, 2);
+    tl.to(group, { yPercent: ofSize(170, GROUP_HEIGHT) }, 2)
+      .to(skyline, { yPercent: ofSize(130, SKYLINE_HEIGHT) }, 2)
+      .to(portrait, { yPercent: ofSize(280, PORTRAIT.height) }, 2);
 
     // 19 -> 20: portrait moves left, workshop shot rises on the right.
-    tl.to(group, {yPercent: 0}, 3)
-      .to(skyline, {yPercent: 0}, 3)
-      .to(portrait, {xPercent: 0, yPercent: 0}, 3)
-      .to(workshop, {xPercent: 0, yPercent: 0}, 3)
-      .to(copy, {yPercent: 0}, 3);
+    tl.to(group, { yPercent: 0 }, 3)
+      .to(skyline, { yPercent: 0 }, 3)
+      .to(portrait, { xPercent: 0, yPercent: 0 }, 3)
+      .to(workshop, { xPercent: 0, yPercent: 0 }, 3)
+      .to(copy, { yPercent: 0 }, 3);
 
     // 20 -> 21: copy is revealed.
     addClip(tl, copy, COPY_HIDDEN, inset(), 4);
-    tl.to({}, {duration: END_HOLD});
+    tl.to({}, { duration: END_HOLD });
   });
 
   return (
@@ -113,10 +113,11 @@ export function StoryScene() {
       artboardRef={artboardRef}
       stageClassName="bg-white"
       label="Our story"
+      customClassName="w-full"
     >
       <div
         data-anim="story-group"
-        className="absolute left-0 -top-995 h-1300 w-1919"
+        className="absolute left-0 -top-995 h-1300 w-full"
       >
         <div
           data-anim="story-monogram"
@@ -131,7 +132,7 @@ export function StoryScene() {
 
         <div
           data-anim="skyline"
-          className="absolute -left-24 top-326 h-889 w-1976"
+          className="absolute left-0 top-326 h-889 w-full"
         >
           <img
             src="/assets/city-panorama.png"

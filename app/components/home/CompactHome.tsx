@@ -1,15 +1,15 @@
-import {useRef} from 'react';
-import {Link} from 'react-router';
-import {Image} from '@shopify/hydrogen';
-import type {HomepageProductFragment} from 'storefrontapi.generated';
-import {APPOINTMENT_URL} from '~/components/site/links';
+import { useRef } from 'react';
+import { Link } from 'react-router';
+import { Image } from '@shopify/hydrogen';
+import type { HomepageProductFragment } from 'storefrontapi.generated';
+import { APPOINTMENT_URL } from '~/components/site/links';
 import {
   ArrowPill,
   CONTAINER,
   Eyebrow,
   useScrollReveal,
 } from '~/components/site/ui';
-import {STORIES} from './galleryData';
+import { STORIES } from './galleryData';
 
 const GALLERY = [1, 2, 4, 6, 8, 12].map(
   (n) => `/assets/gallery-${String(n).padStart(2, '0')}.png`,
@@ -44,7 +44,7 @@ export function CompactHome({
       {/* Hero */}
       <section
         aria-labelledby="compact-hero-heading"
-        className="relative isolate overflow-hidden hw-panel-gradient text-hw-mist"
+        className="relative isolate overflow-hidden hw-panel-gradient text-hw-mist max-md:p-0"
       >
         <div
           className={`${CONTAINER} flex flex-col items-start gap-[clamp(14px,3vw,22px)] pt-[clamp(36px,8vw,72px)]`}
@@ -65,12 +65,12 @@ export function CompactHome({
         </div>
         {/* The monogram sits behind the model inside the photo's own box, so
             it never reaches up into the copy and CTA above. */}
-        <div className="relative isolate mt-[clamp(8px,3vw,24px)]">
+        <div className="relative isolate mt-[clamp(8px,3vw,24px)] max-md:flex max-md:justify-center max-md:items-center">
           <img
             src="/assets/hh-monogram.svg"
             alt=""
             aria-hidden
-            className="pointer-events-none absolute bottom-[4%] left-1/2 -z-10 w-[min(96vw,700px)] max-w-none -translate-x-[38%] rounded-none"
+            className="pointer-events-none absolute bottom-[4%] w-full lg:left-1/2 -z-10 lg:w-[min(96vw,700px)] max-w-none lg:-translate-x-[38%] rounded-none"
           />
           <img
             src="/assets/woman.png"
@@ -85,7 +85,7 @@ export function CompactHome({
         aria-labelledby="compact-intro-heading"
         className={`${CONTAINER} grid items-center gap-[clamp(28px,6vw,56px)] py-[clamp(56px,12vw,110px)] md:grid-cols-[0.8fr_1.2fr]`}
       >
-        <div data-reveal className="relative mx-auto aspect-[4/5] w-[min(70%,340px)] overflow-hidden md:w-full">
+        <div data-reveal className="relative mx-auto aspect-[4/5] w-full max-md:-left-[5.5%] lg:w-[min(70%,340px)] overflow-hidden">
           <img
             src="/assets/chair.png"
             alt="Walnut lounge chair with a Hatwater House hat"
@@ -147,14 +147,14 @@ export function CompactHome({
       >
         <EditorialCard
           title="Western by Nature. Individual by Design."
-          cta={{label: 'Explore the Collection', to: '/collections/all'}}
+          cta={{ label: 'Explore the Collection', to: '/collections/all' }}
           image="/assets/card-cigar.png"
           alt="Man in a dark felt hat by a vintage car"
           position="50% 25%"
         />
         <EditorialCard
           title="Crafted Around You."
-          cta={{label: 'Commission a Hat', to: APPOINTMENT_URL}}
+          cta={{ label: 'Commission a Hat', to: APPOINTMENT_URL }}
           image="/assets/card-craftsman.png"
           alt="Hatter shaping a hat brim by hand"
           position="50% 30%"
@@ -244,7 +244,7 @@ export function CompactHome({
   );
 }
 
-function CollectionCard({product}: {product: HomepageProductFragment}) {
+function CollectionCard({ product }: { product: HomepageProductFragment }) {
   const image = product.featuredImage;
   const url = `/products/${product.handle}`;
   return (
@@ -292,7 +292,7 @@ function EditorialCard({
   position,
 }: {
   title: string;
-  cta: {label: string; to: string};
+  cta: { label: string; to: string };
   image: string;
   alt: string;
   position: string;
@@ -307,7 +307,7 @@ function EditorialCard({
         alt={alt}
         loading="lazy"
         className="absolute inset-0 -z-20 size-full rounded-none object-cover"
-        style={{objectPosition: position}}
+        style={{ objectPosition: position }}
       />
       <span
         aria-hidden

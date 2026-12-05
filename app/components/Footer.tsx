@@ -1,4 +1,4 @@
-import {Link} from 'react-router';
+import { Link } from 'react-router';
 import {
   BRAND_TAGLINE,
   FOOTER_LINKS,
@@ -16,7 +16,7 @@ const HEADING =
  * Inner-page footer: the homepage brand footer (copper gradient, hat
  * silhouette, navigation / social / visit / legal rows) in normal document flow.
  */
-export function Footer({className = ''}: {className?: string}) {
+export function Footer({ className = '' }: { className?: string }) {
   return (
     <footer
       className={`relative isolate mt-auto overflow-hidden font-grotesk text-white ${className}`}
@@ -90,19 +90,25 @@ export function Footer({className = ''}: {className?: string}) {
             <h2 className={HEADING}>Visit the House</h2>
             <div className="flex max-w-[32ch] flex-col gap-1 text-[clamp(15px,0.95vw,18px)] leading-relaxed text-hw-bone/85">
               <p className="m-0">
-                {STUDIO.street}
-                <br />
-                {STUDIO.city}
-              </p>
-              <p className="m-0">
-                Tel:{' '}
                 <a
-                  href={STUDIO.phoneHref}
+                  href={STUDIO.mapsUrl}
+                  target='_blank'
                   className="text-hw-bone no-underline hover:underline"
                 >
-                  {STUDIO.phone}
+                  {STUDIO.street}
+                  <br />
+                  {STUDIO.city}
                 </a>
               </p>
+              <a
+                href={STUDIO.phoneHref}
+                className="text-hw-bone no-underline hover:underline"
+              >
+                <p className="m-0">
+                  Tel:{' '}
+                </p>
+                {STUDIO.phone}
+              </a>
               <p className="m-0">Hours: {STUDIO.hours}</p>
             </div>
             <Link

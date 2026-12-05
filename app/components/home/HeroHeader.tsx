@@ -1,13 +1,15 @@
 import {Link} from 'react-router';
 import {useAside} from '~/components/Aside';
 import {MENU_OVERLAY_ID} from '~/components/MenuOverlay';
+import {BagIcon, HeartIcon} from '~/components/site/HeaderIcons';
+import {useWishlist} from '~/lib/wishlist';
 
 const EASE = 'duration-500 ease-[cubic-bezier(0.65,0,0.35,1)]';
 const ROLL = `transition-transform ${EASE}`;
 const ICON_BUTTON =
   'relative flex size-52 items-center justify-center transition-[scale] duration-300 active:scale-90';
 /** Bone icon that turns espresso as the ring fills behind it. */
-const ICON = `bg-hw-bone hw-mask transition-[background-color,scale] ${EASE} group-hover:scale-110 group-hover:bg-hw-espresso`;
+const ICON = `relative size-28 text-hw-bone transition-[color,scale] ${EASE} group-hover:scale-110 group-hover:text-hw-espresso`;
 
 /** Outline ring that floods with bone from the centre on hover. */
 function IconRing() {
@@ -30,6 +32,7 @@ function IconRing() {
 export function HeroHeader() {
   const {type, open, close} = useAside();
   const menuOpen = type === 'mobile';
+  const {count} = useWishlist();
 
   return (
     <header
@@ -72,18 +75,21 @@ export function HeroHeader() {
 
       <nav aria-label="Account" className="mr-135 flex gap-10 justify-self-end">
         <Link
-          to="/account"
-          aria-label="Wishlist"
+          to="/wishlist"
+          prefetch="intent"
+          aria-label={`Wishlist (${count} ${count === 1 ? 'hat' : 'hats'})`}
           className={`group ${ICON_BUTTON}`}
         >
           <IconRing />
-          <span
-            className={`relative size-28 ${ICON}`}
-            style={{
-              maskImage: 'url(/assets/icon-heart.svg)',
-              WebkitMaskImage: 'url(/assets/icon-heart.svg)',
-            }}
-          />
+          <HeartIcon className={ICON} />
+          {count > 0 && (
+            <span
+              key={count}
+              className="absolute -right-4 -top-4 flex size-22 animate-[hw-pop_0.45s_cubic-bezier(0.34,1.56,0.64,1)] items-center justify-center rounded-full bg-hw-bone fs-12 font-medium leading-none text-hw-espresso"
+            >
+              {count}
+            </span>
+          )}
         </Link>
         <button
           type="button"
@@ -92,13 +98,7 @@ export function HeroHeader() {
           className={`group cursor-pointer border-0 bg-transparent p-0 ${ICON_BUTTON}`}
         >
           <IconRing />
-          <span
-            className={`relative size-28 ${ICON}`}
-            style={{
-              maskImage: 'url(/assets/icon-bag-mask.png)',
-              WebkitMaskImage: 'url(/assets/icon-bag-mask.png)',
-            }}
-          />
+          <BagIcon className={ICON} />
         </button>
       </nav>
     </header>

@@ -1,4 +1,4 @@
-import {Link} from 'react-router';
+import { Link } from 'react-router';
 import {
   BRAND_TAGLINE,
   FOOTER_LINKS,
@@ -23,11 +23,11 @@ export function SiteFooter() {
           letterbox, so no blank band shows beside or below the artboard. */}
       <div
         className="absolute left-1/2 top-0 w-screen -translate-x-1/2 opacity-88 hw-footer-gradient"
-        style={{height: 'calc(var(--spacing) * 878 + var(--hw-gutter-y))'}}
+        style={{ height: 'calc(var(--spacing) * 878 + var(--hw-gutter-y))' }}
       />
       <div
         className="absolute left-1/2 top-0 w-screen -translate-x-1/2 overflow-hidden mix-blend-multiply"
-        style={{height: 'calc(var(--spacing) * 919 + var(--hw-gutter-y))'}}
+        style={{ height: 'calc(var(--spacing) * 919 + var(--hw-gutter-y))' }}
       >
         <img
           src="/assets/footer-hat.png"
@@ -107,9 +107,15 @@ export function SiteFooter() {
             Visit the House
           </h2>
           <p className="m-0 mt-12 font-grotesk fs-19 lh-30 text-hw-bone">
-            {STUDIO.street}
-            <br />
-            {STUDIO.city}
+            <a
+              href={STUDIO.mapsUrl}
+              target='_blank'
+              className="text-hw-bone no-underline hover:underline"
+            >
+              {STUDIO.street}
+              <br />
+              {STUDIO.city}
+            </a>
             <br />
             Tel:{' '}
             <a

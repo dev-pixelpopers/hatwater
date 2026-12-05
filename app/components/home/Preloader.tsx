@@ -22,6 +22,21 @@ const PANEL = { top: -13, width: 1933, height: 1481, radius: 60 };
 /** The seed dot the panel grows from (Figma node 176:565). */
 const DOT = { left: 973.5, top: 387, size: 0 };
 
+/** Same media query as the `compact:` Tailwind variant. */
+const COMPACT_QUERY = '(max-width: 1023.98px), (orientation: portrait)';
+
+/** Tween values (artboard %) that make the seed cover the whole viewport. */
+function coverViewport(artboard: HTMLElement) {
+  const box = artboard.getBoundingClientRect();
+  return {
+    left: `${(-box.left / box.width) * 100}%`,
+    top: `${(-box.top / box.height) * 100}%`,
+    width: `${(window.innerWidth / box.width) * 100}%`,
+    height: `${(window.innerHeight / box.height) * 100}%`,
+    borderRadius: '0% / 0%',
+  };
+}
+
 const formatCount = (value: number) =>
   String(Math.max(1, Math.round(value))).padStart(3, '0');
 
@@ -109,6 +124,9 @@ export function Preloader({ onComplete }: PreloaderProps) {
     const panelWidthPx = (panelWidth / 100) * artboard.offsetWidth;
     const radiusPx = (PANEL.radius / ARTBOARD_WIDTH) * artboard.offsetWidth;
     const reducedMotion = prefersReducedMotion();
+    // Phones / portrait: the page below is CompactHome, whose top is a
+    // full-bleed panel, so the dot grows to cover the whole screen.
+    const compact = window.matchMedia(COMPACT_QUERY).matches;
 
     window.scrollTo(0, 0);
     lockScroll();
@@ -123,23 +141,30 @@ export function Preloader({ onComplete }: PreloaderProps) {
     reveal.fromTo(
       '[data-anim="seed"]',
       {
-        left: artX(DOT.left),
+        // The compact artboard is narrower; the dot stays centred.
+        left: compact ? '50%' : artX(DOT.left),
         top: artY(DOT.top),
         width: artX(DOT.size),
         height: artY(DOT.size),
         borderRadius: '50% / 50%',
       },
       {
-        left: `${(100 - panelWidth) / 2}%`,
-        top: artY(PANEL.top),
-        width: `${panelWidth}%`,
-        height: artY(PANEL.height),
-        borderRadius: `${(radiusPx / panelWidthPx) * 100}% / ${(PANEL.radius / PANEL.height) * 100}%`,
+        ...(compact
+          ? coverViewport(artboard)
+          : {
+              left: `${(100 - panelWidth) / 2}%`,
+              top: artY(PANEL.top),
+              width: `${panelWidth}%`,
+              height: artY(PANEL.height),
+              borderRadius: `${(radiusPx / panelWidthPx) * 100}% / ${(PANEL.radius / PANEL.height) * 100}%`,
+            }),
         duration: 1.2,
         ease: 'expo.inOut',
       },
       0.15,
     );
+    // CompactHome's hero isn't a pixel match for the panel: fade across.
+    if (compact) reveal.to(root, { autoAlpha: 0, duration: 0.4, ease: 'power1.out' });
 
     // The counter and bar ease towards the real progress; at 100 the panel
     // grows. The value never goes backwards.
@@ -185,7 +210,7 @@ export function Preloader({ onComplete }: PreloaderProps) {
       data-preloader
       className="fixed inset-0 z-[60] flex items-center justify-center overflow-hidden bg-hw-fog"
     >
-      <div ref={artboardRef} className="relative h-994 w-1919 shrink-0">
+      <div ref={artboardRef} className="relative h-994 w-1919 shrink-0 compact:w-1200 compact:[--spacing:min(calc(100vw/1200),calc(100svh/994))]">
         {/* Progress row (Figma "Component 2") */}
         <video
           src="/assets/videos/preloader-video.mp4"
@@ -193,10 +218,10 @@ export function Preloader({ onComplete }: PreloaderProps) {
           muted
           playsInline
           preload="auto"
-          className="absolute left-409.5 top-80 h-619 w-1100 object-contain"
+          className="absolute left-409.5 top-80 h-619 w-1100 object-contain compact:left-50"
         />
 
-        <div className="absolute left-180.5 top-740 flex h-63 w-1558 items-center justify-between">
+        <div className="absolute left-180.5 top-740 flex h-63 w-1558 items-center justify-between compact:left-50 compact:w-1100">
           {/* The bar fills in step with the counter. */}
           <span className="relative mr-60 h-5 flex-1">
             <span
@@ -218,7 +243,7 @@ export function Preloader({ onComplete }: PreloaderProps) {
 
         <span
           data-anim="seed"
-          className="absolute left-973.5 top-387 size-0 r-4 hw-panel-gradient"
+          className="absolute left-973.5 top-387 size-0 r-4 hw-panel-gradient compact:left-600"
         />
       </div>
       {/* Without JavaScript the loader would never finish. */}
