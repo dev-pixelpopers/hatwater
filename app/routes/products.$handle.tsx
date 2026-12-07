@@ -1,7 +1,7 @@
-import {useState} from 'react';
-import {Link, useLoaderData} from 'react-router';
-import type {Route} from './+types/products.$handle';
-import type {ProductFragment} from 'storefrontapi.generated';
+import { useState } from 'react';
+import { Link, useLoaderData } from 'react-router';
+import type { Route } from './+types/products.$handle';
+import type { ProductFragment } from 'storefrontapi.generated';
 import {
   getSelectedProductOptions,
   Analytics,
@@ -11,17 +11,17 @@ import {
   getAdjacentAndFirstAvailableVariants,
   useSelectedOptionInUrlParam,
 } from '@shopify/hydrogen';
-import {ProductPrice} from '~/components/ProductPrice';
-import {ProductForm} from '~/components/ProductForm';
-import {APPOINTMENT_URL} from '~/components/site/links';
-import {CONTAINER, Eyebrow} from '~/components/site/ui';
-import {WishlistButton} from '~/components/WishlistButton';
-import {redirectIfHandleIsLocalized} from '~/lib/redirect';
+import { ProductPrice } from '~/components/ProductPrice';
+import { ProductForm } from '~/components/ProductForm';
+import { APPOINTMENT_URL } from '~/components/site/links';
+import { CONTAINER, Eyebrow } from '~/components/site/ui';
+import { WishlistButton } from '~/components/WishlistButton';
+import { redirectIfHandleIsLocalized } from '~/lib/redirect';
 
-export const meta: Route.MetaFunction = ({data}) => {
+export const meta: Route.MetaFunction = ({ data }) => {
   const product = data?.product;
   return [
-    {title: `${product?.seo.title || product?.title || 'Hat'} | Hatwater House`},
+    { title: `${product?.seo.title || product?.title || 'Hat'} | Hatwater House` },
     {
       name: 'description',
       content:
@@ -36,7 +36,7 @@ export const meta: Route.MetaFunction = ({data}) => {
   ];
 };
 
-export const handle = {fullBleed: true};
+export const handle = { fullBleed: true };
 
 export async function loader(args: Route.LoaderArgs) {
   // Start fetching non-critical data without blocking time to first byte
@@ -45,34 +45,34 @@ export async function loader(args: Route.LoaderArgs) {
   // Await the critical data required to render initial state of the page
   const criticalData = await loadCriticalData(args);
 
-  return {...deferredData, ...criticalData};
+  return { ...deferredData, ...criticalData };
 }
 
 /**
  * Load data necessary for rendering content above the fold. This is the critical data
  * needed to render the page. If it's unavailable, the whole page should 400 or 500 error.
  */
-async function loadCriticalData({context, params, request}: Route.LoaderArgs) {
-  const {handle} = params;
-  const {storefront} = context;
+async function loadCriticalData({ context, params, request }: Route.LoaderArgs) {
+  const { handle } = params;
+  const { storefront } = context;
 
   if (!handle) {
     throw new Error('Expected product handle to be defined');
   }
 
-  const [{product}] = await Promise.all([
+  const [{ product }] = await Promise.all([
     storefront.query(PRODUCT_QUERY, {
-      variables: {handle, selectedOptions: getSelectedProductOptions(request)},
+      variables: { handle, selectedOptions: getSelectedProductOptions(request) },
     }),
     // Add other queries here, so that they are loaded in parallel
   ]);
 
   if (!product?.id) {
-    throw new Response(null, {status: 404});
+    throw new Response(null, { status: 404 });
   }
 
   // The API handle might be localized, so redirect to the localized handle
-  redirectIfHandleIsLocalized(request, {handle, data: product});
+  redirectIfHandleIsLocalized(request, { handle, data: product });
 
   return {
     product,
@@ -105,7 +105,7 @@ const ORDER_STEPS = [
 ];
 
 export default function Product() {
-  const {product} = useLoaderData<typeof loader>();
+  const { product } = useLoaderData<typeof loader>();
 
   // Optimistically selects a variant with given available variant information
   const selectedVariant = useOptimisticVariant(
@@ -123,7 +123,7 @@ export default function Product() {
     selectedOrFirstAvailableVariant: selectedVariant,
   });
 
-  const {title, descriptionHtml} = product;
+  const { title, descriptionHtml } = product;
   const optionValue = (pattern: RegExp) =>
     selectedVariant?.selectedOptions.find((option) =>
       pattern.test(option.name),
@@ -145,7 +145,7 @@ export default function Product() {
           ? `${sizes[0].name} – ${sizes[sizes.length - 1].name}`
           : undefined),
     },
-    {label: 'Color', value: optionValue(/colou?r/i)},
+    { label: 'Color', value: optionValue(/colou?r/i) },
     {
       label: 'Estimated lead time',
       // Set per product in Shopify (metafield custom.lead_time).
@@ -153,14 +153,14 @@ export default function Product() {
         product.leadTime?.value ||
         'Made to order — timing is confirmed with your order.',
     },
-  ].filter((detail): detail is {label: string; value: string} =>
+  ].filter((detail): detail is { label: string; value: string } =>
     Boolean(detail.value),
   );
 
   return (
     <div className="hw-page bg-hw-cream font-grotesk text-hw-espresso">
       <div
-        className={`${CONTAINER} grid gap-[clamp(32px,5vw,110px)] py-[clamp(28px,4vw,80px)] lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]`}
+        className={`${CONTAINER} grid gap-[clamp(32px,5vw,110px)] py-[clamp(28px,4vw,80px)] lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1.15fr)]`}
       >
         <ProductGallery
           title={title}
@@ -227,7 +227,7 @@ export default function Product() {
           {descriptionHtml && (
             <div
               className="text-[clamp(15px,1.05vw,18px)] leading-[1.7] text-hw-taupe [&_p]:m-0 [&_p+p]:mt-4"
-              dangerouslySetInnerHTML={{__html: descriptionHtml}}
+              dangerouslySetInnerHTML={{ __html: descriptionHtml }}
             />
           )}
 
@@ -304,14 +304,14 @@ function ProductGallery({
   const active = all.find((image) => image.id === pickedId) ?? all[0];
 
   return (
-    <div className="flex flex-col gap-3 lg:self-start">
-      <div className="relative aspect-[4/5] overflow-hidden bg-hw-linen">
+    <div className="flex flex-col gap-3 lg:sticky lg:top-5 lg:self-start">
+      <div className="relative aspect-[1] overflow-hidden bg-hw-linen">
         {active ? (
           <Image
             key={active.id}
             data={active}
             alt={active.altText || title}
-            aspectRatio="4/5"
+            aspectRatio="1"
             crop="center"
             loading="eager"
             sizes="(min-width: 1024px) 55vw, 100vw"
@@ -328,11 +328,10 @@ function ProductGallery({
                 onClick={() => setPickedId(image.id ?? null)}
                 aria-label={`Show image ${index + 1} of ${title}`}
                 aria-pressed={image.id === active?.id}
-                className={`block aspect-square w-full cursor-pointer overflow-hidden border bg-hw-linen p-0 transition-opacity ${
-                  image.id === active?.id
-                    ? 'border-hw-espresso'
-                    : 'border-transparent opacity-70 hover:opacity-100'
-                }`}
+                className={`block aspect-square w-full cursor-pointer overflow-hidden border bg-hw-linen p-0 transition-opacity ${image.id === active?.id
+                  ? 'border-hw-espresso'
+                  : 'border-transparent opacity-70 hover:opacity-100'
+                  }`}
               >
                 <Image
                   data={image}
